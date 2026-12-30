@@ -1,17 +1,25 @@
-# Data Analysis with Python
+# Vacío: demostración segura de análisis en HTML
 
-This project demonstrates essential data analysis skills using Python and its most popular libraries. It is designed for educational and professional purposes, focusing on practical data cleaning, manipulation, and visualization.
+Versión conservada de las tres demostraciones originales:
 
-## Capabilities
-- Data cleaning with Pandas
-- DataFrame manipulation
-- Visualization with Matplotlib and Seaborn
+- Curvas simuladas de COVID-19.
+- Tabla y gráfico de una muestra de películas.
+- Tabla y gráfico de hábitos de consumo simulados.
 
-## Suggested Projects
-- **COVID-19 Dataset Analysis**: Explore infection curves, mortality rates, and trends using real-world COVID-19 data.
-- **Movie Data Analysis**: Analyze and visualize data from IMDb or TMDB to discover trends in ratings, genres, and popularity.
-- **Statistical Study of Consumer Habits**: Perform statistical analysis on consumer behavior datasets (e.g., from Kaggle) to uncover patterns and insights.
+Chart.js 4.5.1 está autohospedado en `vendor/`. Las licencias y hashes están
+documentados en `vendor/THIRD_PARTY_NOTICES.md`.
 
----
+## Ejecutar
 
-Perfect for learning, teaching, and demonstrating data analysis concepts in Python. Adapt and expand these projects to fit your own datasets and research questions.
+Abrir `index.html` desde un servidor estático. No requiere npm ni un backend.
+
+## Verificación
+
+```bash
+python3 -m unittest discover -s tests -v
+node --check app.js
+```
+
+Las pruebas verifican la ausencia de `<script>/<style>` inline, `innerHTML`,
+CDNs mutables, CSP estricta y consistencia del archivo vendor. No ejecutan un
+navegador ni sustituyen una revisión visual/funcional de Chart.js.
