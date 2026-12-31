@@ -48,16 +48,16 @@
   });
 
   const movies = [
-    { title: "The Shawshank Redemption", year: 1994, rating: 9.3, genre: "Drama" },
-    { title: "The Godfather", year: 1972, rating: 9.2, genre: "Crime" },
-    { title: "The Dark Knight", year: 2008, rating: 9.0, genre: "Action" },
-    { title: "Pulp Fiction", year: 1994, rating: 8.9, genre: "Crime" },
-    { title: "Forrest Gump", year: 1994, rating: 8.8, genre: "Drama" },
-    { title: "Inception", year: 2010, rating: 8.8, genre: "Action" },
-    { title: "Fight Club", year: 1999, rating: 8.8, genre: "Drama" },
-    { title: "The Matrix", year: 1999, rating: 8.7, genre: "Sci-Fi" },
-    { title: "Goodfellas", year: 1990, rating: 8.7, genre: "Crime" },
-    { title: "Se7en", year: 1995, rating: 8.6, genre: "Crime" }
+    { title: "Película 01", year: 1994, rating: 8.3, genre: "Drama" },
+    { title: "Película 02", year: 1972, rating: 7.8, genre: "Crime" },
+    { title: "Película 03", year: 2008, rating: 8.6, genre: "Action" },
+    { title: "Película 04", year: 1994, rating: 7.9, genre: "Crime" },
+    { title: "Película 05", year: 1994, rating: 8.1, genre: "Drama" },
+    { title: "Película 06", year: 2010, rating: 8.4, genre: "Action" },
+    { title: "Película 07", year: 1999, rating: 7.6, genre: "Drama" },
+    { title: "Película 08", year: 1999, rating: 8.0, genre: "Sci-Fi" },
+    { title: "Película 09", year: 1990, rating: 7.7, genre: "Crime" },
+    { title: "Película 10", year: 1995, rating: 8.2, genre: "Crime" }
   ];
 
   const movieBody = document.querySelector("#moviesTable tbody");
