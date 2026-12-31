@@ -1,259 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Mini Análisis de Datos en HTML</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-    }
-    .container {
-      max-width: 1100px;
-      margin: 48px auto;
-      background: rgba(255,255,255,0.95);
-      border-radius: 18px;
-      box-shadow: 0 8px 32px #0002;
-      padding: 40px 32px 32px 32px;
-      border: 1px solid #e3e3e3;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 36px;
-      color: #2d5c8a;
-      letter-spacing: 1px;
-      font-weight: 700;
-      font-size: 2.3em;
-      text-shadow: 0 2px 8px #b3d8f7;
-    }
-    .visual {
-      margin-bottom: 48px;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px #0001;
-      padding: 24px 18px 18px 18px;
-      border: 1px solid #e3e3e3;
-    }
-    .visual h2 {
-      text-align: center;
-      color: #b85c38;
-      margin-bottom: 18px;
-      font-size: 1.3em;
-    }
-    .input-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-      justify-content: center;
-      align-items: center;
-    }
-    .input-row input, .input-row select {
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid #b3b3b3;
-      font-size: 1em;
-      background: #fffbe7;
-      min-width: 80px;
-    }
-    .result {
-      text-align: center;
-      margin-top: 10px;
-      font-size: 1.1em;
-      color: #2d5c8a;
-      font-weight: 600;
-    }
-    .chart-container {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto 18px auto;
-      background: #f6d36522;
-      border-radius: 8px;
-      padding: 12px 0;
-      box-shadow: 0 2px 8px #fda08522;
-    }
-    .table-scroll {
-      overflow-x: auto;
-      margin: 0 auto 12px auto;
-      max-width: 600px;
-    }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px #0001;
-      margin-bottom: 8px;
-    }
-    th, td {
-      border: 1px solid #e3e3e3;
-      padding: 6px 10px;
-      text-align: center;
-      font-size: 0.98em;
-    }
-    th {
-      background: #fda08522;
-      color: #b85c38;
-    }
-    tr:nth-child(even) { background: #f6d36511; }
-    @media (max-width: 900px) {
-      .container { padding: 12px; }
-      .visual { padding: 10px 4px 8px 4px; }
-    }
-  </style>
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <h1>Mini Análisis de Datos en HTML</h1>
-    <div class="visual">
-      <h2>COVID-19: Curvas de contagios y mortalidad (simulado)</h2>
-      <div class="chart-container"><canvas id="covidChart" width="500" height="260"></canvas></div>
-      <div class="result">Datos simulados para demostración</div>
-    </div>
-    <div class="visual">
-      <h2>Análisis de películas (IMDb/TMDB, muestra)</h2>
+
+    <section class="visual" aria-labelledby="covid-title">
+      <h2 id="covid-title">COVID-19: curvas de contagios y mortalidad (simulado)</h2>
+      <div class="chart-container">
+        <canvas id="covidChart" width="500" height="260" role="img" aria-label="Curvas simuladas de contagios y mortalidad">
+          Datos simulados de contagios y mortalidad en seis fechas.
+        </canvas>
+      </div>
+      <p class="result">Datos simulados para demostración</p>
+    </section>
+
+    <section class="visual" aria-labelledby="movies-title">
+      <h2 id="movies-title">Análisis de películas ficticias (datos simulados)</h2>
       <div class="table-scroll">
         <table id="moviesTable">
+          <caption>Listado de películas de ejemplo</caption>
           <thead>
-            <tr><th>Título</th><th>Año</th><th>Rating</th><th>Género</th></tr>
+            <tr><th scope="col">Título</th><th scope="col">Año</th><th scope="col">Rating</th><th scope="col">Género</th></tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-      <div class="chart-container"><canvas id="genreChart" width="500" height="220"></canvas></div>
-    </div>
-    <div class="visual">
-      <h2>Estadística de hábitos de consumo (simulado)</h2>
+      <div class="chart-container">
+        <canvas id="genreChart" width="500" height="220" role="img" aria-label="Cantidad de películas por género">
+          Distribución de géneros de la muestra de películas.
+        </canvas>
+      </div>
+    </section>
+
+    <section class="visual" aria-labelledby="habits-title">
+      <h2 id="habits-title">Estadística de hábitos de consumo (simulado)</h2>
       <div class="table-scroll">
         <table id="habitsTable">
+          <caption>Hábitos de consumo simulados</caption>
           <thead>
-            <tr><th>Producto</th><th>Frecuencia</th><th>Gasto promedio ($)</th></tr>
+            <tr><th scope="col">Producto</th><th scope="col">Frecuencia</th><th scope="col">Gasto promedio ($)</th></tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-      <div class="chart-container"><canvas id="habitsChart" width="500" height="220"></canvas></div>
-    </div>
-  </div>
-  <script>
-    // COVID-19: Curvas de contagios y mortalidad (simulado)
-    const covidCtx = document.getElementById('covidChart').getContext('2d');
-    new Chart(covidCtx, {
-      type: 'line',
-      data: {
-        labels: ["Mar 2020", "Jun 2020", "Sep 2020", "Dic 2020", "Mar 2021", "Jun 2021", "Sep 2021", "Dic 2021"],
-        datasets: [
-          {
-            label: 'Contagios (miles)',
-            data: [2, 20, 50, 100, 80, 60, 40, 20],
-            borderColor: '#fda085',
-            backgroundColor: 'rgba(253,160,133,0.15)',
-            fill: true,
-            tension: 0.3,
-            pointRadius: 3,
-            pointBackgroundColor: '#b85c38',
-          },
-          {
-            label: 'Muertes (miles)',
-            data: [0, 2, 8, 20, 18, 12, 8, 4],
-            borderColor: '#2d5c8a',
-            backgroundColor: 'rgba(161,196,253,0.15)',
-            fill: true,
-            tension: 0.3,
-            pointRadius: 3,
-            pointBackgroundColor: '#2d5c8a',
-          }
-        ]
-      },
-      options: {
-        responsive: false,
-        plugins: {
-          legend: { display: true },
-          title: { display: false }
-        },
-        scales: {
-          x: { title: { display: true, text: 'Fecha' } },
-          y: { title: { display: true, text: 'Miles' } }
-        }
-      }
-    });
-
-    // Análisis de películas (IMDb/TMDB, muestra)
-    const movies = [
-      { title: "The Shawshank Redemption", year: 1994, rating: 9.3, genre: "Drama" },
-      { title: "The Godfather", year: 1972, rating: 9.2, genre: "Crime" },
-      { title: "The Dark Knight", year: 2008, rating: 9.0, genre: "Action" },
-      { title: "Pulp Fiction", year: 1994, rating: 8.9, genre: "Crime" },
-      { title: "Forrest Gump", year: 1994, rating: 8.8, genre: "Drama" },
-      { title: "Inception", year: 2010, rating: 8.8, genre: "Action" },
-      { title: "Fight Club", year: 1999, rating: 8.8, genre: "Drama" },
-      { title: "The Matrix", year: 1999, rating: 8.7, genre: "Sci-Fi" },
-      { title: "Goodfellas", year: 1990, rating: 8.7, genre: "Crime" },
-      { title: "Se7en", year: 1995, rating: 8.6, genre: "Crime" },
-    ];
-    const tbody = document.querySelector('#moviesTable tbody');
-    movies.forEach(m => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${m.title}</td><td>${m.year}</td><td>${m.rating}</td><td>${m.genre}</td>`;
-      tbody.appendChild(tr);
-    });
-    // Gráfico de géneros
-    const genreCounts = movies.reduce((acc, m) => { acc[m.genre] = (acc[m.genre]||0)+1; return acc; }, {});
-    const genreCtx = document.getElementById('genreChart').getContext('2d');
-    new Chart(genreCtx, {
-      type: 'bar',
-      data: {
-        labels: Object.keys(genreCounts),
-        datasets: [{
-          label: 'Cantidad de películas',
-          data: Object.values(genreCounts),
-          backgroundColor: ['#fda085','#f6d365','#a1c4fd','#b85c38'],
-        }]
-      },
-      options: {
-        responsive: false,
-        plugins: { legend: { display: false } },
-        scales: { x: { title: { display: true, text: 'Género' } }, y: { title: { display: true, text: 'Cantidad' }, beginAtZero: true } }
-      }
-    });
-
-    // Hábitos de consumo (simulado)
-    const habits = [
-      { producto: "Café", frecuencia: "Diario", gasto: 2.5 },
-      { producto: "Pan", frecuencia: "Semanal", gasto: 5 },
-      { producto: "Streaming", frecuencia: "Mensual", gasto: 12 },
-      { producto: "Transporte", frecuencia: "Diario", gasto: 3 },
-      { producto: "Restaurante", frecuencia: "Semanal", gasto: 20 },
-      { producto: "Libros", frecuencia: "Mensual", gasto: 15 },
-    ];
-    const tbody2 = document.querySelector('#habitsTable tbody');
-    habits.forEach(h => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${h.producto}</td><td>${h.frecuencia}</td><td>${h.gasto}</td>`;
-      tbody2.appendChild(tr);
-    });
-    // Gráfico de gastos
-    const habitsCtx = document.getElementById('habitsChart').getContext('2d');
-    new Chart(habitsCtx, {
-      type: 'pie',
-      data: {
-        labels: habits.map(h => h.producto),
-        datasets: [{
-          label: 'Gasto promedio',
-          data: habits.map(h => h.gasto),
-          backgroundColor: ['#fda085','#f6d365','#a1c4fd','#b85c38','#2d5c8a','#f85c50'],
-        }]
-      },
-      options: {
-        responsive: false,
-        plugins: { legend: { position: 'bottom' } }
-      }
-    });
-  </script>
+      <div class="chart-container">
+        <canvas id="habitsChart" width="500" height="220" role="img" aria-label="Gasto promedio por hábito de consumo">
+          Distribución de gasto promedio por producto.
+        </canvas>
+      </div>
+    </section>
+  </main>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

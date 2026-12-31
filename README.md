@@ -1,17 +1,32 @@
-# Data Analysis with Python
+# Vacío: sitio estático de demostración con Chart.js
 
-This project demonstrates essential data analysis skills using Python and its most popular libraries. It is designed for educational and professional purposes, focusing on practical data cleaning, manipulation, and visualization.
+El sitio está hecho con HTML, CSS y JavaScript, y usa Chart.js localmente para
+mostrar tres demostraciones con datos simulados:
 
-## Capabilities
-- Data cleaning with Pandas
-- DataFrame manipulation
-- Visualization with Matplotlib and Seaborn
+- Curvas ficticias de COVID-19, no datos epidemiológicos reales.
+- Películas ficticias con valores simulados, no datos de IMDb ni TMDB.
+- Hábitos de consumo simulados.
 
-## Suggested Projects
-- **COVID-19 Dataset Analysis**: Explore infection curves, mortality rates, and trends using real-world COVID-19 data.
-- **Movie Data Analysis**: Analyze and visualize data from IMDb or TMDB to discover trends in ratings, genres, and popularity.
-- **Statistical Study of Consumer Habits**: Perform statistical analysis on consumer behavior datasets (e.g., from Kaggle) to uncover patterns and insights.
+No depende de Python, Pandas, Matplotlib ni Seaborn para el sitio o sus gráficos.
 
----
+Chart.js 4.5.1 está autohospedado en `vendor/`. Las licencias y hashes están
+documentados en `vendor/THIRD_PARTY_NOTICES.md`.
 
-Perfect for learning, teaching, and demonstrating data analysis concepts in Python. Adapt and expand these projects to fit your own datasets and research questions.
+## Ejecutar
+
+Abrir `index.html` desde un servidor estático. No requiere npm ni un backend.
+
+## Verificación
+
+```bash
+python3 -m unittest discover -s tests -v
+node --check app.js
+```
+
+Las pruebas verifican la ausencia de `<script>/<style>` inline, `innerHTML`,
+CDNs mutables, CSP estricta y consistencia del archivo vendor. No ejecutan un
+navegador ni sustituyen una revisión visual/funcional de Chart.js.
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
